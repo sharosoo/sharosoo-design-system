@@ -4,7 +4,7 @@
 
 ## 요약
 
-- **바탕**: Meta가 공개한 [Astryx](https://github.com/meta/astryx) 컴포넌트를 그대로 쓰고, 그 위에 테마를 얹었어요. (React 19, Astryx 0.1.9)
+- **바탕**: Meta가 공개한 [Astryx](https://github.com/meta/astryx) 컴포넌트를 그대로 쓰고, 그 위에 테마를 얹었어요. (React 19.3, Astryx 0.7.34)
 - **테마 "먹과 인주"**: 종이색 바탕, 흰 카드, 먹색 글자와 버튼. 가장 중요한 표시 하나에만 인주색을 써요. 글꼴은 Pretendard, 다크 모드도 돼요.
 - **직접 만든 것**: Astryx에 없거나 자주 같이 쓰는 조합 7개와 폼 연결만 있어요.
 

@@ -114,6 +114,10 @@
       --color-icon-blue: light-dark(#2f67a0, #7fb2ea);
       --color-text-blue: light-dark(#1d4a78, #b5d3f5);
 
+      /* Information uses the same deep water, not the neutral theme's brighter blue. */
+      --color-info-muted: var(--color-background-blue);
+      --color-on-info-muted: var(--color-text-blue);
+
       --radius-inner: 0.625rem;
       --radius-element: 0.875rem;
       --radius-container: 1.25rem;
@@ -134,9 +138,9 @@
     }
 
     .astryx-heading,
-    .astryx-text.display-1,
-    .astryx-text.display-2,
-    .astryx-text.display-3 {
+    .astryx-text:is([data-type="display-1"]),
+    .astryx-text:is([data-type="display-2"]),
+    .astryx-text:is([data-type="display-3"]) {
       letter-spacing: -0.025em;
       word-break: keep-all;
     }
@@ -148,17 +152,17 @@
 
     /* The neutral theme sizes headings by level after the type class, so a `type="display-*"`
        heading came out at its level's size. Display types win here. */
-    .astryx-heading.display-1 {
+    .astryx-heading:is([data-type="display-1"]) {
       font-size: var(--text-display-1-size);
       line-height: var(--text-display-1-leading);
     }
 
-    .astryx-heading.display-2 {
+    .astryx-heading:is([data-type="display-2"]) {
       font-size: var(--text-display-2-size);
       line-height: var(--text-display-2-leading);
     }
 
-    .astryx-heading.display-3 {
+    .astryx-heading:is([data-type="display-3"]) {
       font-size: var(--text-display-3-size);
       line-height: var(--text-display-3-leading);
     }
@@ -230,25 +234,25 @@
       }
     }
 
-    .astryx-progressbar {
+    .astryx-progress-bar {
       --color-background-muted: var(--color-track);
     }
 
     /* Neutral bars fill with the disabled-text grey, which reads as "inactive" for real data. */
-    .astryx-progressbar.neutral {
+    .astryx-progress-bar:is([data-variant="neutral"]) {
       --color-text-disabled: var(--color-text-primary);
     }
 
-    .astryx-progressbar.accent {
+    .astryx-progress-bar:is([data-variant="accent"]) {
       --color-accent: var(--color-icon-accent);
     }
 
-    .astryx-badge.info {
+    .astryx-badge:is([data-variant="info"]) {
       background-color: var(--color-background-red);
       color: var(--color-text-red);
     }
 
-    .astryx-statusdot.accent {
+    .astryx-status-dot:is([data-variant="accent"]) {
       background-color: var(--color-icon-accent);
     }
 
