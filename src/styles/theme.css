@@ -1,0 +1,346 @@
+/*
+ * Sharosoo theme — overrides on top of the astryx neutral theme.
+ *
+ * Same layer and scope as `@astryxdesign/theme-neutral/theme.css`, imported after it,
+ * so every declaration here wins by source order without raising specificity.
+ * Keep this file to tokens plus the few component treatments tokens cannot express.
+ *
+ * The system: ink and seal.
+ *   type   — one face (Pretendard) for every word; a serif (Noto Serif KR, subset to the
+ *            stems, branches and element characters) only for Hanja set as objects.
+ *            Body 16px at 1.75 leading, because Hangul needs the air.
+ *   space  — 4px base; sections 40px apart, 12–24px inside a block.
+ *   colour — a paper ground with white sheets on it (a tone step, no lines, no shadows),
+ *            ink for text and actions, and the logo's vermilion seal for the one mark that
+ *            matters on a screen (the person's own character, a score). The five elements keep
+ *            their own colours and appear only where an element is the data.
+ */
+@layer astryx-theme {
+  @scope ([data-astryx-theme="neutral"]) to ([data-astryx-theme]) {
+    :scope {
+      --font-family-body:
+        'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+        'Noto Sans KR', sans-serif;
+      --font-family-heading: var(--font-family-body);
+      /* Hanja only. Hangul falls through to Pretendard because the subset has none. */
+      --font-family-serif: 'Noto Serif KR', 'Pretendard Variable', Pretendard, serif;
+
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg: 1.125rem;
+      --font-size-xl: 1.3125rem;
+      --font-size-2xl: 1.625rem;
+      --font-size-3xl: 2.125rem;
+      --font-size-4xl: 2.75rem;
+      --font-size-5xl: 3.5rem;
+
+      --text-body-leading: 1.75;
+      --text-label-leading: 1.5;
+      --text-supporting-leading: 1.6;
+      --text-large-leading: 1.5;
+      --text-large-weight: var(--font-weight-semibold);
+
+      --text-heading-1-size: var(--font-size-2xl);
+      --text-heading-1-weight: var(--font-weight-bold);
+      --text-heading-1-leading: 1.3;
+      --text-heading-2-size: var(--font-size-xl);
+      --text-heading-2-weight: var(--font-weight-bold);
+      --text-heading-2-leading: 1.35;
+      --text-heading-3-size: var(--font-size-lg);
+      --text-heading-3-weight: var(--font-weight-semibold);
+      --text-heading-3-leading: 1.45;
+      --text-heading-4-size: var(--font-size-base);
+      --text-heading-4-weight: var(--font-weight-semibold);
+      --text-heading-4-leading: 1.5;
+      --text-display-3-size: var(--font-size-3xl);
+      --text-display-3-weight: var(--font-weight-bold);
+      --text-display-3-leading: 1.2;
+      --text-display-2-size: var(--font-size-4xl);
+      --text-display-2-weight: var(--font-weight-bold);
+      --text-display-2-leading: 1.15;
+      --text-display-1-size: var(--font-size-5xl);
+      --text-display-1-weight: var(--font-weight-bold);
+      --text-display-1-leading: 1.1;
+
+      /* Paper and sheets. Cards are told apart from the ground by tone, not by a line. */
+      --color-background-body: light-dark(#f4f4f1, #111110);
+      --color-background-surface: light-dark(#f4f4f1, #111110);
+      --color-background-card: light-dark(#ffffff, #1b1b1a);
+      --color-background-popover: light-dark(#ffffff, #232322);
+      --color-background-muted: light-dark(#ebeae6, #232322);
+      --color-background-inverted: light-dark(#171717, #f2f1ed);
+      --color-border: light-dark(#e3e2dd, #2b2b29);
+      --color-border-emphasized: light-dark(#cfcec8, #403f3c);
+      --color-skeleton: light-dark(#e6e5e0, #262624);
+      --color-track: light-dark(#e6e5e0, #2b2b29);
+
+      /* Body text ≥ 15:1 and secondary ≥ 6:1 against both the ground and the sheet. */
+      --color-text-primary: light-dark(#171717, #f2f1ed);
+      --color-text-secondary: light-dark(#57564f, #a9a8a1);
+      --color-icon-primary: light-dark(#171717, #f2f1ed);
+      --color-icon-secondary: light-dark(#57564f, #a9a8a1);
+
+      /* Actions are ink. The seal hue lives on text-accent / icon-accent only. */
+      --color-accent: light-dark(#171717, #f2f1ed);
+      --color-on-accent: light-dark(#ffffff, #171717);
+      --color-accent-muted: light-dark(#ebeae6, #2b2b29);
+      --color-text-accent: light-dark(#c4351f, #ff8a75);
+      --color-icon-accent: light-dark(#e5432d, #ff6f59);
+
+      /*
+       * The five elements (오행) map onto astryx's categorical hues:
+       * 목 green, 화 red, 토 orange, 금 gray, 수 blue. Tuned as one family — pine, the seal's
+       * red, ochre earth, stone, deep water — so a chart of all five reads as one set.
+       */
+      --color-background-green: light-dark(#dcefe2, #3fae6e3d);
+      --color-border-green: light-dark(#a9d3b7, #3f8f62);
+      --color-icon-green: light-dark(#2f8a57, #6fcf97);
+      --color-text-green: light-dark(#1b5e3c, #a6e6c0);
+      --color-background-red: light-dark(#fbe1dc, #ff6b553d);
+      --color-border-red: light-dark(#f0b3a8, #c4503f);
+      --color-icon-red: light-dark(#d93b25, #ff7b66);
+      --color-text-red: light-dark(#a02c1b, #ffb7aa);
+      --color-background-orange: light-dark(#f5e6c6, #d9a24a3d);
+      --color-border-orange: light-dark(#e2c38a, #a87a2e);
+      --color-icon-orange: light-dark(#b07219, #e0ac55);
+      --color-text-orange: light-dark(#734a09, #f1cf94);
+      --color-background-gray: light-dark(#ebeae6, #ffffff17);
+      --color-border-gray: light-dark(#d3d1cb, #4a4946);
+      --color-icon-gray: light-dark(#8a8882, #b9b7b0);
+      --color-text-gray: light-dark(#3d3c39, #e4e2dc);
+      --color-background-blue: light-dark(#dce7f3, #5b9be03d);
+      --color-border-blue: light-dark(#a9c2de, #3f6f9f);
+      --color-icon-blue: light-dark(#2f67a0, #7fb2ea);
+      --color-text-blue: light-dark(#1d4a78, #b5d3f5);
+
+      --radius-inner: 0.625rem;
+      --radius-element: 0.875rem;
+      --radius-container: 1.25rem;
+
+      /* The document scrolls (AppShell height="auto"); paint the canvas so short pages and
+         overscroll show the page ground instead of the browser default. */
+      background-color: var(--color-background-body);
+      min-height: 100dvh;
+    }
+
+    /* Phones get one display step less so a two-line headline stays two lines at 320px. */
+    @media (max-width: 40rem) {
+      :scope {
+        --text-display-1-size: var(--font-size-4xl);
+        --text-display-2-size: var(--font-size-3xl);
+        --text-display-3-size: 1.875rem;
+      }
+    }
+
+    .astryx-heading,
+    .astryx-text.display-1,
+    .astryx-text.display-2,
+    .astryx-text.display-3 {
+      letter-spacing: -0.025em;
+      word-break: keep-all;
+    }
+
+    .astryx-text {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    /* The neutral theme sizes headings by level after the type class, so a `type="display-*"`
+       heading came out at its level's size. Display types win here. */
+    .astryx-heading.display-1 {
+      font-size: var(--text-display-1-size);
+      line-height: var(--text-display-1-leading);
+    }
+
+    .astryx-heading.display-2 {
+      font-size: var(--text-display-2-size);
+      line-height: var(--text-display-2-leading);
+    }
+
+    .astryx-heading.display-3 {
+      font-size: var(--text-display-3-size);
+      line-height: var(--text-display-3-leading);
+    }
+
+    .astryx-app-shell-header {
+      background-color: var(--color-background-body);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .astryx-card {
+      border-color: transparent;
+    }
+
+    .astryx-button {
+      --_button-radius: var(--radius-full);
+    }
+
+    /*
+     * Feedback under the hand: things you can press give a little on press and lift on hover;
+     * keyboard focus gets the same lift so it is never weaker than the pointer.
+     */
+    .astryx-button,
+    .astryx-clickable-card {
+      transition:
+        transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 180ms ease,
+        color 180ms ease;
+    }
+
+    .astryx-button:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) {
+      .astryx-clickable-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .astryx-clickable-card:focus-visible,
+    .astryx-clickable-card:has(:focus-visible) {
+      transform: translateY(-2px);
+    }
+
+    .astryx-clickable-card:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /*
+     * Astryx controls top out at 32–36px; fingers need 44px. Phones are matched by width as well
+     * as pointer, so a narrow desktop window previews the same layout a phone gets.
+     */
+    @media (pointer: coarse), (max-width: 40rem) {
+      .astryx-button {
+        min-height: 44px;
+        min-width: 44px;
+      }
+
+      .astryx-text-input {
+        min-height: 44px;
+      }
+
+      .astryx-segmented-control {
+        min-height: 44px;
+      }
+
+      .astryx-segmented-control-item {
+        min-height: 40px;
+      }
+    }
+
+    .astryx-progressbar {
+      --color-background-muted: var(--color-track);
+    }
+
+    /* Neutral bars fill with the disabled-text grey, which reads as "inactive" for real data. */
+    .astryx-progressbar.neutral {
+      --color-text-disabled: var(--color-text-primary);
+    }
+
+    .astryx-progressbar.accent {
+      --color-accent: var(--color-icon-accent);
+    }
+
+    .astryx-badge.info {
+      background-color: var(--color-background-red);
+      color: var(--color-text-red);
+    }
+
+    .astryx-statusdot.accent {
+      background-color: var(--color-icon-accent);
+    }
+
+    /* Anchor jumps land below the sticky header instead of under it. */
+    [id] {
+      scroll-margin-top: calc(var(--spacing-10) * 2);
+    }
+  }
+}
+
+/*
+ * Motion. Opt-in through `data-motion` so components need no class names.
+ * Transform and opacity only. `both` fill keeps the end state, so content is visible even if
+ * the animation never runs; reduced motion drops the movement and the content is simply there.
+ *   enter   — a page section's first appearance; siblings stagger by position, 70ms apart.
+ *   arrive  — something that showed up while the person was watching (a narrative card).
+ *   fade    — a state swap in place (status copy, a skeleton becoming content).
+ *   stamp   — a character pressed onto the page like a seal; order comes from `--motion-order`.
+ *   breathe — "still working" on a small mark; never on text people need to read.
+ */
+@keyframes sharosoo-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes sharosoo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sharosoo-stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes sharosoo-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+[data-motion='enter'] {
+  animation: sharosoo-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--motion-order, 0) * 70ms);
+}
+
+[data-motion='enter']:nth-child(2) {
+  --motion-order: 1;
+}
+
+[data-motion='enter']:nth-child(3) {
+  --motion-order: 2;
+}
+
+[data-motion='enter']:nth-child(4) {
+  --motion-order: 3;
+}
+
+[data-motion='enter']:nth-child(n + 5) {
+  --motion-order: 4;
+}
+
+[data-motion='arrive'] {
+  animation: sharosoo-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-motion='fade'] {
+  animation: sharosoo-fade 240ms ease-out both;
+}
+
+[data-motion='stamp'] {
+  animation: sharosoo-stamp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(120ms + var(--motion-order, 0) * 60ms);
+}
+
+[data-motion='breathe'] {
+  animation: sharosoo-breathe 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] {
+    animation: none;
+  }
+
+  [data-astryx-theme] .astryx-button,
+  [data-astryx-theme] .astryx-clickable-card {
+    transition: none;
+    transform: none;
+  }
+}

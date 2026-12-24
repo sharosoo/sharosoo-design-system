@@ -1,0 +1,20 @@
+/*
+ * 앱 전역 스타일 진입점.
+ *
+ * 순서가 곧 레이어 캐스케이드다 (astryx 문서 기준):
+ *   reset.css   → @layer reset
+ *   astryx.css  → @layer astryx-base   (컴포넌트 스타일)
+ *   theme.css   → @layer astryx-theme  (토큰 오버라이드)
+ *   ./theme.css → @layer astryx-theme  (우리 테마. neutral 뒤라서 같은 레이어 안에서 이긴다)
+ * 순서를 바꾸면 테마가 컴포넌트 스타일에 먹힌다.
+ *
+ * 컴포넌트 CSS 는 전부 astryx 가 들고 있다. 여기에 앱 스타일을 더 쌓지 마라 —
+ * 필요하면 사용처에서 astryx 컴포넌트의 prop 으로 푼다.
+ */
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+@import './theme.css';
+
+@import './fonts.css';
