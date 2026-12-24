@@ -238,9 +238,9 @@
       --color-background-muted: var(--color-track);
     }
 
-    /* Neutral bars fill with the disabled-text grey, which reads as "inactive" for real data. */
-    .astryx-progress-bar:is([data-variant="neutral"]) {
-      --color-text-disabled: var(--color-text-primary);
+    /* Neutral bars fill with a secondary grey, which reads as "inactive" for real data. */
+    .astryx-progress-bar-fill[data-variant='neutral'] {
+      background-color: var(--color-text-primary);
     }
 
     .astryx-progress-bar:is([data-variant="accent"]) {
